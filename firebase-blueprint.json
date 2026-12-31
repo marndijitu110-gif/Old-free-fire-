@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private account record with PII isolated from public player cards.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "email": { "type": "string", "description": "Verified account email (private)." },
+        "role": { "type": "string", "enum": ["player", "admin"] },
+        "banned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "email", "role", "banned", "createdAt", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted administrator grant document keyed by UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "grantedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Public nostalgic player profile shown in directory, search, and chat.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "callsign": { "type": "string" },
+        "callsignLower": { "type": "string" },
+        "gameUid": { "type": "string" },
+        "eraYear": { "type": "string", "enum": ["2018", "2019", "2020", "2021", "2022"] },
+        "bio": { "type": "string" },
+        "favMap": { "type": "string" },
+        "favWeapon": { "type": "string" },
+        "favBundle": { "type": "string" },
+        "avatarKey": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "headshotRate": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "booyahCount": { "type": "integer" },
+        "verified": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "banned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "callsign", "callsignLower", "eraYear", "verified", "featured", "banned", "createdAt", "updatedAt"]
+    },
+    "VaultItem": {
+      "title": "VaultItem",
+      "description": "Classic 2018-2022 archive entry for players, bundles, maps, weapons, videos, or events.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["player", "bundle", "map", "weapon", "video", "event"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "eraYear": { "type": "string" },
+        "rarity": { "type": "string" },
+        "description": { "type": "string" },
+        "highlights": { "type": "array" },
+        "statsLabel": { "type": "string" },
+        "statsValue": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "title", "eraYear", "description", "likesCount", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Player-submitted photo, video, or text memory post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorCallsign": { "type": "string" },
+        "authorEra": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "caption": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["photo", "video", "text"] },
+        "mediaKey": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "eraTag": { "type": "string" },
+        "mapTag": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorCallsign", "authorEra", "authorVerified", "caption", "mediaType", "likesCount", "commentsCount", "pinned", "createdAt", "updatedAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Per-user like marker for a post or vault item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment on a community memory post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorCallsign": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorCallsign", "text", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time community chat message.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderCallsign": { "type": "string" },
+        "senderEra": { "type": "string" },
+        "senderVerified": { "type": "boolean" },
+        "channel": { "type": "string", "enum": ["global", "squads", "throwbacks"] },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderCallsign", "senderEra", "senderVerified", "channel", "text", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User-scoped notification inbox entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["like", "comment", "event", "admin", "welcome"] },
+        "relatedPostId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "read", "createdAt"]
+    },
+    "BroadcastAlert": {
+      "title": "BroadcastAlert",
+      "description": "Admin-published global announcement or nostalgic event alert.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["event", "update", "admin"] },
+        "eraTag": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "type", "createdBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account documents (PII isolated)."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User-scoped notification inbox."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Admin authorization registry."
+    },
+    "/players/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Public player directory & search cards."
+    },
+    "/vault_items/{itemId}": {
+      "schema": { "$ref": "#/entities/VaultItem" },
+      "description": "Admin-managed archive catalog (players, bundles, maps, weapons, videos, events)."
+    },
+    "/vault_items/{itemId}/likes/{likeUserId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Per-user like markers for vault archive items."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Community photo/video/text memory feed."
+    },
+    "/posts/{postId}/likes/{likeUserId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Per-user like markers for community posts."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments on community posts."
+    },
+    "/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time Old Era squad chat channels."
+    },
+    "/broadcasts/{broadcastId}": {
+      "schema": { "$ref": "#/entities/BroadcastAlert" },
+      "description": "Admin-published global broadcasts."
+    }
+  }
+}

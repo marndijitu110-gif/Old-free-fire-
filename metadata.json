@@ -1,0 +1,6 @@
+{
+  "name": "Free Fire Old Era",
+  "description": "Nostalgic Free Fire 2018-2022 community hub with classic players, bundles, maps, weapons, videos, events, chat, profiles, media uploads, notifications, and admin panel. Never Forget The Old Era.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,56 @@
+<resources>
+    <string name="app_name">Free Fire Old Era</string>
+    <string name="brand_headline">FREE FIRE OLD ERA</string>
+    <string name="brand_tagline">NEVER FORGET THE OLD ERA</string>
+    <string name="era_span">2018 — 2022 ARCHIVE</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_vault">Vault</string>
+    <string name="nav_community">Squad</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Auth -->
+    <string name="auth_title">ENTER THE ARCHIVE</string>
+    <string name="auth_subtitle">Relive classic Bermuda, rare bundles, legendary weapons, and the squad memories from 2018 to 2022.</string>
+    <string name="sign_in_google">SIGN IN WITH GOOGLE</string>
+    <string name="auth_tab_login">LOGIN</string>
+    <string name="auth_tab_signup">SIGN UP</string>
+    <string name="auth_provider_note">Verified Google Sign-In powered by Firebase Auth. New accounts automatically create your Old Era player profile.</string>
+    <string name="auth_signup_gamertag_hint">Preferred Callsign (optional)</string>
+    <string name="auth_signup_era_label">Joined Era</string>
+    <string name="sign_out">Sign Out</string>
+
+    <!-- Home & Vault -->
+    <string name="section_featured_memory">FEATURED MEMORY</string>
+    <string name="section_archive_hub">OLD ERA VAULT</string>
+    <string name="section_legendary_feed">COMMUNITY HIGHLIGHTS</string>
+    <string name="section_hall_of_fame">OLD PLAYERS</string>
+    <string name="cat_players">Players</string>
+    <string name="cat_bundles">Bundles</string>
+    <string name="cat_maps">Maps</string>
+    <string name="cat_weapons">Weapons</string>
+    <string name="cat_videos">Videos</string>
+    <string name="cat_events">Events</string>
+
+    <!-- Actions & Labels -->
+    <string name="search_players_hint">Search players by callsign, UID, or era…</string>
+    <string name="search_vault_hint">Search bundles, maps, weapons, events…</string>
+    <string name="btn_upload_memory">POST MEMORY</string>
+    <string name="btn_admin_panel">ADMIN PANEL</string>
+    <string name="btn_send">Send</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_publish">Publish</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_mark_all_read">Mark all read</string>
+    <string name="chat_input_hint">Drop a message to the Old Era squad…</string>
+    <string name="comment_input_hint">Write a comment…</string>
+    <string name="empty_comments">No comments yet. Be the first legend to reply.</string>
+    <string name="empty_notifications">All quiet in the lobby. New likes, comments, and admin broadcasts appear here.</string>
+    <string name="empty_search">No matching legends found.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="retry">Retry</string>
+    <string name="media_upload_note">Photo and video picks attach via Android Photo Picker without broad storage access. Media thumbnails are stored as compact metadata.</string>
+</resources>
